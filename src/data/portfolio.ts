@@ -6,9 +6,9 @@
 export interface ProjectItem {
   id: string;
   title: string;
-  category: 'Systems' | 'AI / ML' | 'Interactive Web';
+  category: 'Systems' | 'AI / ML' | 'Interactive Web' | 'Open Source';
   year: string;
-  status: 'Live' | 'In Progress';
+  status: 'Live' | 'In Progress' | 'Completed';
   summary: string;
   description: string;
   technologies: string[];
@@ -66,7 +66,7 @@ export const PROFILE = {
   headlineLine2: 'into small projects',
   headlineLine3: 'that run.',
   heroIntro:
-    'First-year CSE (AI/ML) student at Newton School of Technology, Bangalore. I turn ideas into projects using AI-assisted development, while exploring the technologies, concepts, and engineering behind them.',
+    'First-year CSE (AI/ML) student at Newton School of Technology in Bangalore. I build small projects, and I can explain every part of them.',
   aboutLead: 'I learn by building things I can click, run and explain.',
   aboutParagraphs: [
     'I’m a first-year B.Tech CSE (AI/ML) student at Newton School of Technology, Bangalore. Alongside my projects, I’m working through Python, mathematics, operating systems, networks and Git.',
@@ -160,6 +160,28 @@ export const PROJECTS: ProjectItem[] = [
     outcomeNote: 'In development. No live link yet. The focus is on getting the core gameplay solid before adding features.',
     visualTheme: 'shader',
     accent: '#9CA8BA',
+  },
+  {
+    id: 'open-source-practice',
+    title: 'Open-Source Practice',
+    category: 'Open Source',
+    year: 'Dec 2026',
+    status: 'Completed',
+    summary:
+      'Five rounds of small, checked contributions to a Python learning repository, each with evidence from my own machine.',
+    description:
+      'Five tasks on nst-org/exercism-python. I explained a code snippet, verified a claim about bitwise operators by running it, found a gap in the docs about raising exceptions, clarified a confusing test name, and fixed an FTT/FFT typo. Each one was a small change on its own branch, submitted as a pull request with the commands and output I ran.',
+    technologies: ['Python', 'Git', 'GitHub', 'unittest'],
+    contribution:
+      'For every round I read the file, ran the code or tests myself, made the smallest change that fixed the problem, and wrote up the evidence in a markdown file.',
+    challenges: [
+      'Keeping each change small enough to verify, from a one-line comment to a one-word typo fix.',
+      'Checking that every pull request held only the files it should, with real content in them.',
+    ],
+    outcomeNote: 'All five rounds completed. See the repository for the pull requests.',
+    githubUrl: 'https://github.com/nst-org/exercism-python',
+    visualTheme: 'compiler',
+    accent: '#B9C0CE',
   },
 ];
 
@@ -261,14 +283,62 @@ export const JOURNEY: JourneyMilestone[] = [
   },
   {
     period: 'December 2026',
-    title: 'Open-Source Practice',
+    title: 'Round 1: Explained a code snippet',
     organization: 'nst-org/exercism-python on GitHub',
     type: 'Building',
     summary:
-      'Five rounds of small, checked contributions to a Python learning repository, each submitted as a pull request with evidence.',
+      'Explained what the Raindrops dictionary solution in the Python exercises is for, who uses it, its main parts and how to run it.',
     highlights: [
-      'Explained a code snippet, verified a claim by running it, and found a gap in the docs about raising exceptions.',
-      'Clarified a confusing test name and fixed a typo (FTT to FFT) in a guide.',
+      'Quoted one line of the file to support each answer.',
+      'Ran the function myself: 15 gave \'PlingPlang\' and 8 gave \'8\'.',
+    ],
+  },
+  {
+    period: 'December 2026',
+    title: 'Round 2: Verified a claim by running it',
+    organization: 'nst-org/exercism-python on GitHub',
+    type: 'Building',
+    summary:
+      'Tested a claim in the bitwise operators guide: that AND (&) and shift (<<) can read the individual bits of a number.',
+    highlights: [
+      'Checked the number 5, which is 0101 in binary, and got True, False, True, False for bits 0 to 3.',
+      'The claim held.',
+    ],
+  },
+  {
+    period: 'December 2026',
+    title: 'Round 3: Found a gap in the docs',
+    organization: 'nst-org/exercism-python on GitHub',
+    type: 'Building',
+    summary:
+      'Found a limit in the guide on raise: it never says that only an exception can be raised.',
+    highlights: [
+      'Raising a plain string gave a TypeError: exceptions must derive from BaseException.',
+      'A bare raise with nothing to re-raise gave a RuntimeError.',
+    ],
+  },
+  {
+    period: 'December 2026',
+    title: 'Round 4: Clarified a confusing test',
+    organization: 'nst-org/exercism-python on GitHub',
+    type: 'Building',
+    summary:
+      'Fixed a confusing test name in the flatten-array tests: test_flattens_a_nested_array actually checks empty lists nested inside each other.',
+    highlights: [
+      'Added a one-line comment above the test, a change of 1 insertion.',
+      'All 11 tests still pass against the example solution.',
+    ],
+  },
+  {
+    period: 'December 2026',
+    title: 'Round 5: Fixed a typo',
+    organization: 'nst-org/exercism-python on GitHub',
+    type: 'Building',
+    summary:
+      'Fixed a typo in the complex numbers guide: it said FTT where the rest of the file says FFT, the Fast Fourier Transform.',
+    highlights: [
+      'Changed one word, a diff of 1 insertion and 1 deletion.',
+      'A search for the wrong spelling now finds nothing.',
     ],
   },
   {

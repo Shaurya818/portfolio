@@ -4,7 +4,7 @@ import { PROJECTS, type ProjectItem } from '../data/portfolio';
 import { useInView } from '../hooks/useInView';
 import { ProjectVisual } from './ProjectVisual';
 
-const FILTERS = ['All', 'AI / ML', 'Interactive Web'] as const;
+const FILTERS = ['All', 'AI / ML', 'Interactive Web', 'Open Source'] as const;
 type FilterValue = (typeof FILTERS)[number];
 
 interface ProjectsProps {
@@ -40,7 +40,7 @@ export function Projects({ onSelectProject }: ProjectsProps) {
               data-visible={inView}
               className="reveal reveal-stagger-1 mt-4 max-w-[54ch] text-base leading-relaxed text-[#A4AAB8]"
             >
-              Three projects, each with what I built, what was hard, and where it runs.
+              Four projects, each with what I did, what was hard, and where it lives.
             </p>
           </div>
 
