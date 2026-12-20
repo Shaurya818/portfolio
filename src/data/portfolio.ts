@@ -66,7 +66,7 @@ export const PROFILE = {
   headlineLine2: 'into small projects',
   headlineLine3: 'that run.',
   heroIntro:
-    'First-year CSE (AI/ML) student at Newton School of Technology in Bangalore. I build small projects, and I can explain every part of them.',
+    'First-year CSE (AI/ML) student at Newton School of Technology, Bangalore. I turn ideas into projects using AI-assisted development, while exploring the technologies, concepts, and engineering behind them.',
   aboutLead: 'I learn by building things I can click, run and explain.',
   aboutParagraphs: [
     'I’m a first-year B.Tech CSE (AI/ML) student at Newton School of Technology, Bangalore. Alongside my projects, I’m working through Python, mathematics, operating systems, networks and Git.',
