@@ -40,7 +40,7 @@ export function Projects({ onSelectProject }: ProjectsProps) {
               data-visible={inView}
               className="reveal reveal-stagger-1 mt-4 max-w-[54ch] text-base leading-relaxed text-[#A4AAB8]"
             >
-              Four projects, each with what I did, what was hard, and where it lives.
+              Five projects, each with what I did, what was hard, and where it lives.
             </p>
           </div>
 
@@ -143,6 +143,18 @@ export function Projects({ onSelectProject }: ProjectsProps) {
                       <span>View Case Study</span>
                       <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} />
                     </button>
+
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="btn-press link-underline inline-flex items-center gap-1.5 text-xs font-medium text-[#EDEFF3] hover:text-[#dfd0b2]"
+                      >
+                        <span>Live Demo</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+                      </a>
+                    )}
 
                     {project.githubUrl && (
                       <a

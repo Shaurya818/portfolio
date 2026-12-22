@@ -17,7 +17,7 @@ export interface ProjectItem {
   outcomeNote: string;
   liveUrl?: string;
   githubUrl?: string;
-  visualTheme: 'telemetry' | 'neural' | 'shader' | 'compiler';
+  visualTheme: 'telemetry' | 'neural' | 'shader' | 'compiler' | 'playground';
   accent: string;
 }
 
@@ -139,6 +139,28 @@ export const PROJECTS: ProjectItem[] = [
     liveUrl: 'https://llmpipeline-tau.vercel.app/',
     visualTheme: 'neural',
     accent: '#B9C0CE',
+  },
+  {
+    id: 'llm-playground',
+    title: 'LLM Playground',
+    category: 'AI / ML',
+    year: '2026',
+    status: 'Live',
+    summary:
+      'A single-file browser playground for testing live Groq models with streaming chat, controls, and inspectable requests.',
+    description:
+      'A dark-themed three-column LLM playground that runs in the browser with no backend server. It loads models directly from the Groq OpenAI-compatible API, streams Markdown replies, lets you tune parameters like temperature, inspect the raw request sent and model thinking, toggle web search sources, and view or copy the code.',
+    technologies: ['HTML', 'CSS', 'JavaScript', 'Groq API', 'Vercel'],
+    contribution:
+      'I built it as a single self-contained HTML file with plain-language comments above each section, connecting directly to Groq’s /models and /chat/completions endpoints using the visitor’s own API key.',
+    challenges: [
+      'Keeping the entire three-column playground—streaming replies, Markdown rendering, request inspector, thinking panel, and code viewer—inside one HTML file with no backend.',
+      'Handling user-supplied API keys cleanly in the browser with an optional remember-key setting and a one-click clear button.',
+    ],
+    outcomeNote: 'Live on Vercel. Bring your own Groq API key to send live prompts.',
+    liveUrl: 'https://llm-playground-omega-eight.vercel.app/',
+    visualTheme: 'playground',
+    accent: '#C8B084',
   },
   {
     id: 'neon-frontier',

@@ -197,6 +197,92 @@ export function ProjectVisual({ theme, title }: ProjectVisualProps) {
     );
   }
 
+  if (theme === 'playground') {
+    return (
+      <div
+        className="project-visual-zoom relative flex h-full w-full items-center justify-center overflow-hidden bg-[#0a0b0f]"
+        aria-label={`${title} three-column playground preview`}
+      >
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(circle at 50% 24%, rgba(200,176,132,0.16), transparent 52%), radial-gradient(circle at 82% 76%, rgba(164,170,184,0.1), transparent 48%)',
+          }}
+        />
+        <svg viewBox="0 0 640 400" className="relative h-full w-full" aria-hidden="true">
+          {/* Outer app frame */}
+          <rect
+            x="52"
+            y="48"
+            width="536"
+            height="284"
+            rx="10"
+            fill="#0e1015"
+            stroke="rgba(237,239,243,0.13)"
+            strokeWidth="1"
+          />
+          {/* Header bar */}
+          <line x1="52" y1="84" x2="588" y2="84" stroke="rgba(237,239,243,0.09)" strokeWidth="1" />
+          <rect x="72" y="61" width="94" height="10" rx="5" fill="rgba(237,239,243,0.5)" />
+          <rect x="242" y="57" width="156" height="18" rx="5" fill="#171920" stroke="rgba(237,239,243,0.14)" strokeWidth="1" />
+          <rect x="254" y="63" width="84" height="6" rx="3" fill="rgba(223,208,178,0.65)" />
+          <rect x="478" y="58" width="54" height="16" rx="4" fill="none" stroke="rgba(237,239,243,0.18)" strokeWidth="1" />
+          <circle cx="554" cy="66" r="4" fill="#C8B084" />
+
+          {/* Column dividers */}
+          <line x1="176" y1="84" x2="176" y2="332" stroke="rgba(237,239,243,0.08)" strokeWidth="1" />
+          <line x1="464" y1="84" x2="464" y2="332" stroke="rgba(237,239,243,0.08)" strokeWidth="1" />
+
+          {/* Left controls column */}
+          <rect x="70" y="106" width="54" height="6" rx="3" fill="rgba(164,170,184,0.45)" />
+          <rect x="70" y="122" width="88" height="20" rx="4" fill="#15171c" stroke="rgba(237,239,243,0.1)" />
+          <rect x="70" y="160" width="66" height="6" rx="3" fill="rgba(164,170,184,0.45)" />
+          <line x1="70" y1="178" x2="158" y2="178" stroke="rgba(237,239,243,0.16)" strokeWidth="3" strokeLinecap="round" />
+          <line x1="70" y1="178" x2="124" y2="178" stroke="#C8B084" strokeWidth="3" strokeLinecap="round" />
+          <circle cx="124" cy="178" r="5" fill="#DFD0B2" />
+          <rect x="70" y="204" width="58" height="6" rx="3" fill="rgba(164,170,184,0.4)" />
+          <rect x="130" y="199" width="28" height="14" rx="7" fill="rgba(200,176,132,0.3)" stroke="rgba(200,176,132,0.55)" />
+          <circle cx="150" cy="206" r="4.5" fill="#DFD0B2" />
+          <rect x="70" y="234" width="88" height="18" rx="4" fill="#15171c" stroke="rgba(237,239,243,0.09)" />
+          <rect x="70" y="262" width="88" height="18" rx="4" fill="#15171c" stroke="rgba(237,239,243,0.09)" />
+
+          {/* Center streaming chat column */}
+          <rect x="274" y="106" width="168" height="32" rx="8" fill="#191c24" stroke="rgba(237,239,243,0.12)" />
+          <rect x="288" y="119" width="124" height="6" rx="3" fill="rgba(237,239,243,0.52)" />
+          {/* Collapsible request chip */}
+          <rect x="332" y="144" width="110" height="14" rx="4" fill="rgba(200,176,132,0.12)" stroke="rgba(200,176,132,0.28)" />
+          {/* Assistant reply bubble */}
+          <rect x="196" y="172" width="212" height="82" rx="8" fill="#13151b" stroke="rgba(200,176,132,0.26)" />
+          <rect x="210" y="185" width="96" height="10" rx="3" fill="rgba(237,239,243,0.09)" />
+          <rect x="210" y="205" width="176" height="5" rx="2.5" fill="rgba(237,239,243,0.48)" />
+          <rect x="210" y="218" width="154" height="5" rx="2.5" fill="rgba(164,170,184,0.34)" />
+          <rect x="210" y="231" width="128" height="5" rx="2.5" fill="rgba(164,170,184,0.26)" />
+          {/* Prompt input box */}
+          <rect x="196" y="278" width="248" height="36" rx="8" fill="#14161c" stroke="rgba(237,239,243,0.14)" />
+          <rect x="212" y="293" width="126" height="5" rx="2.5" fill="rgba(164,170,184,0.32)" />
+          <rect x="394" y="286" width="40" height="20" rx="5" fill="#C8B084" />
+
+          {/* Right inspector / sources column */}
+          <rect x="482" y="106" width="66" height="6" rx="3" fill="rgba(223,208,178,0.6)" />
+          <rect x="482" y="124" width="88" height="44" rx="6" fill="#14161b" stroke="rgba(237,239,243,0.1)" />
+          <rect x="492" y="136" width="52" height="5" rx="2.5" fill="rgba(237,239,243,0.4)" />
+          <rect x="492" y="149" width="66" height="4" rx="2" fill="rgba(164,170,184,0.28)" />
+          <rect x="482" y="180" width="88" height="44" rx="6" fill="#14161b" stroke="rgba(237,239,243,0.1)" />
+          <rect x="492" y="192" width="58" height="5" rx="2.5" fill="rgba(237,239,243,0.35)" />
+          <rect x="492" y="205" width="62" height="4" rx="2" fill="rgba(164,170,184,0.25)" />
+          <rect x="482" y="236" width="88" height="44" rx="6" fill="#14161b" stroke="rgba(200,176,132,0.25)" />
+          <rect x="492" y="248" width="44" height="5" rx="2.5" fill="rgba(223,208,178,0.55)" />
+          <rect x="492" y="261" width="64" height="4" rx="2" fill="rgba(164,170,184,0.28)" />
+
+          <text x="52" y="362" fill="rgba(164,170,184,0.65)" fontSize="11" fontFamily="JetBrains Mono, monospace">
+            THREE-COLUMN PLAYGROUND · ILLUSTRATION
+          </text>
+        </svg>
+      </div>
+    );
+  }
+
   return (
     <div
       className="project-visual-zoom relative flex h-full w-full items-center justify-center overflow-hidden bg-[#0a0b0e]"
